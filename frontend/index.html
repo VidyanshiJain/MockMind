@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MockMind - Smart Exam Prep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MockMind</h1>
+      <p class="tagline">Multimodal Study Assistant • Extract, Visualize & Revise</p>
+    </div>
+
+    <div class="upload-section">
+      <label class="section-label">1. Upload Handwritten Notes / PDF</label>
+      <input type="file" id="notesInput" accept="image/*,.pdf" multiple />
+    </div>
+
+    <!-- FEATURE MODE SELECTOR -->
+    <div class="mode-section">
+      <label class="section-label">2. Choose Feature Mode</label>
+      <div class="mode-options">
+        <div class="mode-card active" data-mode="exact">
+          <div class="mode-icon">📝</div>
+          <div class="mode-info">
+            <strong>Exact Words & Recreated Diagram</strong>
+            <span>Literal transcription + diagrams converted to visual drawings</span>
+          </div>
+        </div>
+        <div class="mode-card" data-mode="mindmap">
+          <div class="mode-icon">🧠</div>
+          <div class="mode-info">
+            <strong>Efficient Notes & Mindmap</strong>
+            <span>Convert notes to quick cheat sheet + visual Mindmap graph</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="extractBtn">Generate Output</button>
+    <p id="statusText"></p>
+
+    <h3 style="margin-top: 24px; margin-bottom: 10px; font-size: 15px; color: #475569;">
+      Output (Seedhe click karke edit kar sakte hain)
+    </h3>
+
+    <div id="notesDisplay" class="notes-content-box" contenteditable="true">
+      <div class="empty-state">
+        <span class="icon">📄</span>
+        <p>Notes upload karke mode select karein, phir "Generate Output" par click karein.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mermaid.js library (fast, clean diagrams aur mindmaps draw karne ke liye) -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
